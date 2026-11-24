@@ -45,18 +45,41 @@ func expandPath(path string) (string, error) {
 	return path, nil
 }
 
-func validateConfig() (*Config, error) {
-	slog.Debug("main.go", "main", "validating config")
+func newConfig() (*Config, error) {
 	config := &Config{}
 
 	switcherooConfigFilePath, err := expandPath(configYaml)
-
 	cf, err := os.ReadFile(switcherooConfigFilePath)
+
 	if err != nil {
 		return nil, err
 	}
 
 	if err := yaml.Unmarshal(cf, &config); err != nil {
+		return nil, err
+	}
+
+	return config, nil
+}
+
+func simpleLexer(label string) string {
+	 
+
+	return label
+}
+
+func validateConfig() (*Config, error) {
+	slog.Debug("main.go", "main", "validating config")
+
+	config, err := newConfig()
+
+	for _, alias := range config.Switcheroo.Aliases {
+		alias.Name = simpleLexer(alias.Name)
+		alias.Account = simpleLexer(alias.Account)
+		alias.Email = simpleLexer(alias.Email)
+	}
+
+	if err != nil {
 		return nil, err
 	}
 
