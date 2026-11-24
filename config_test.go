@@ -19,7 +19,7 @@ func TestLex(t *testing.T) {
 	for _, tc := range valid {
 		t.Run(tc.Name, func(t *testing.T) {
 
-			if parsed := simpleLexer(tc.Label); parsed != tc.Expect {
+			if parsed, _ := simpleLexer(tc.Label); parsed != tc.Expect {
 				t.Errorf("expected: %v, got: %v\n", tc.Expect, parsed)
 			}
 		})
@@ -27,8 +27,8 @@ func TestLex(t *testing.T) {
 
 	// simplelex should return empty string when label is broken
 	invalid := []TestCase{
-		{"doubleLeadingBrace", "${{test}", "{test"},
-		{"doubleFinalBrace", "${test}}", "test}"},
+		{"doubleLeadingBrace", "${{test}", ""},
+		{"doubleFinalBrace", "${test}}", ""},
 		{"doubleLeadingDollar", "$${test}", ""},
 		{"missingLeadingBrace", "$test}", ""},
 		{"missingFinalBrace", "$test}", ""},
@@ -37,7 +37,7 @@ func TestLex(t *testing.T) {
 	for _, tc := range invalid {
 		t.Run(tc.Name, func(t *testing.T) {
 
-			if parsed := simpleLexer(tc.Label); parsed != tc.Expect {
+			if parsed, _ := simpleLexer(tc.Label); parsed != tc.Expect {
 				t.Errorf("expected: %v, got: %v\n", tc.Expect, parsed)
 			}
 		})

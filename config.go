@@ -62,24 +62,30 @@ func newConfig() (*Config, error) {
 	return config, nil
 }
 
-func simpleLexer(label string) string {
-	var valid string
+func simpleLexer(label string) (string, bool) {
+	scannedLabel := label
+	valid := false
 
 	if label[0] == '$' {
 		if label[1] != '{' {
-			return ""
+			return "", valid
 		}
 
-		valid = label[2:]
+		scannedLabel = label[2:]
 
 		if label[len(label)-1] != '}' {
-			return ""
+			return "", valid
 		}
 
-		return valid[:len(valid)-1]
-	}
+		scannedLabel = scannedLabel[:len(scannedLabel)-1]
 
-	return label
+		if strings.HasPrefix(scannedLabel, "{") || strings.HasSuffix(scannedLabel, "}") {
+			return "", valid
+		}
+
+		valid = true
+	}
+	return scannedLabel, valid
 }
 
 func validateConfig() (*Config, error) {
@@ -87,14 +93,26 @@ func validateConfig() (*Config, error) {
 
 	config, err := newConfig()
 
-	for _, alias := range config.Switcheroo.Aliases {
-		alias.Name = simpleLexer(alias.Name)
-		alias.Account = simpleLexer(alias.Account)
-		alias.Email = simpleLexer(alias.Email)
-	}
-
 	if err != nil {
 		return nil, err
+	}
+
+	var ok bool
+	
+	// only 3 fields take env vars, if ok is true was scanned and is valid
+	// replace alias name in this case with value of env lookup
+	for _, alias := range config.Switcheroo.Aliases {
+		if alias.Name, ok = simpleLexer(alias.Name); ok {
+			alias.Name = os.Getenv(alias.Name)
+		}
+
+		if alias.Account, ok = simpleLexer(alias.Account); ok {
+			alias.Account = os.Getenv(alias.Account)
+		}
+
+		if alias.Email, ok = simpleLexer(alias.Email); ok {
+			alias.Email = os.Getenv(alias.Email)
+		}
 	}
 
 	if config.Switcheroo.GitConfigs == "" {
