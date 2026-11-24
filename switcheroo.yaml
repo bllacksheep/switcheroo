@@ -12,7 +12,7 @@ switcheroo:
         - name: "https://gits.github.com"
           helper: "!/opt/homebrew/bin/gh auth git-credential"
     - name: personal
-      acount: bllacksheep
+      account: bllacksheep
       email: "${PERSONAL_EMAIL}"
       credentials:
         - name: "https://github.com"
