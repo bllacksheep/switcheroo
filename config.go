@@ -63,7 +63,21 @@ func newConfig() (*Config, error) {
 }
 
 func simpleLexer(label string) string {
-	 
+	var valid string
+
+	if label[0] == '$' {
+		if label[1] != '{' {
+			return ""
+		}
+
+		valid = label[2:]
+
+		if label[len(label)-1] != '}' {
+			return ""
+		}
+
+		return valid[:len(valid)-1]
+	}
 
 	return label
 }

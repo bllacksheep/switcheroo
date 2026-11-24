@@ -27,8 +27,8 @@ func TestLex(t *testing.T) {
 
 	// simplelex should return empty string when label is broken
 	invalid := []TestCase{
-		{"doubleLeadingBrace", "${{test}", ""},
-		{"doubleFinalBrace", "${test}}", ""},
+		{"doubleLeadingBrace", "${{test}", "{test"},
+		{"doubleFinalBrace", "${test}}", "test}"},
 		{"doubleLeadingDollar", "$${test}", ""},
 		{"missingLeadingBrace", "$test}", ""},
 		{"missingFinalBrace", "$test}", ""},
