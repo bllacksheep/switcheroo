@@ -215,7 +215,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	aliases := make(map[string]string, len(config.Switcheroo.GitConfigs))
+	aliases := make(map[string]string, len(config.Switcheroo.Aliases))
 
 	for _, alias := range config.Switcheroo.Aliases {
 		aliases[alias.Name] = alias.Account
