@@ -10,8 +10,8 @@ function sw () {
 		   echo "switching to $(basename $output)..."
 		   return
 		fi
-	switcheroo $@
 	fi
+	switcheroo $@
 }
 ```
 not required but `switcheroo.yaml` can handles setting up account aliases for quick switch and even building git configs on the fly. 
